@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Kelayakan Peminjaman Laptop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-icon">💻</div>
+            <h1>Sistem Kelayakan Peminjaman Laptop</h1>
+            <p>Evaluasi Persyaratan Berdasarkan Logika Implikasi</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Left Panel: Form Input -->
+            <div class="left-panel">
+                <div class="panel-header">
+                    <div class="panel-icon">1</div>
+                    <div class="panel-title">Form Kelayakan</div>
+                </div>
+
+                <form id="loanForm">
+                    <div class="form-group">
+                        <span class="question">
+                            <span class="question-number">1</span>
+                            Apakah mahasiswa berstatus aktif?
+                        </span>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="aktif_ya" name="aktif" value="1" required>
+                                <label for="aktif_ya">Ya</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="aktif_tidak" name="aktif" value="0">
+                                <label for="aktif_tidak">Tidak</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <span class="question">
+                            <span class="question-number">2</span>
+                            Apakah mahasiswa tidak memiliki tunggakan denda?
+                        </span>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="denda_ya" name="bebas_denda" value="1" required>
+                                <label for="denda_ya">Ya</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="denda_tidak" name="bebas_denda" value="0">
+                                <label for="denda_tidak">Tidak</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <span class="question">
+                            <span class="question-number">3</span>
+                            Apakah sudah melakukan reservasi online?
+                        </span>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="reservasi_ya" name="reservasi" value="1" required>
+                                <label for="reservasi_ya">Ya</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="reservasi_tidak" name="reservasi" value="0">
+                                <label for="reservasi_tidak">Tidak</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <span class="question">
+                            <span class="question-number">4</span>
+                            Apakah memiliki izin dosen?
+                        </span>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="izin_ya" name="izin_dosen" value="1" required>
+                                <label for="izin_ya">Ya</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="izin_tidak" name="izin_dosen" value="0">
+                                <label for="izin_tidak">Tidak</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <span class="question">
+                            <span class="question-number">5</span>
+                            Apakah membawa kartu mahasiswa?
+                        </span>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="kartu_ya" name="punya_kartu" value="1" required>
+                                <label for="kartu_ya">Ya</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="kartu_tidak" name="punya_kartu" value="0">
+                                <label for="kartu_tidak">Tidak</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">Periksa Kelayakan</button>
+                </form>
+            </div>
+
+            <!-- Right Panel: Results -->
+            <div class="right-panel">
+                <div id="resultSection" class="result-section">
+                    <div class="panel-header">
+                        <div class="panel-icon">2</div>
+                        <div class="panel-title">Hasil Evaluasi</div>
+                    </div>
+
+                    <div class="section-title">Status Input</div>
+                    <div class="status-grid" id="statusList"></div>
+
+                    <div class="section-title">Evaluasi Logika Implikasi</div>
+                    <div id="rulesList"></div>
+
+                    <div id="finalDecision" class="final-decision"></div>
+                </div>
+                
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <div class="empty-text">
+                        Silakan lengkapi formulir di sebelah kiri<br>untuk melihat hasil evaluasi kelayakan
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
